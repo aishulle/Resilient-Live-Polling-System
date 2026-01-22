@@ -1,0 +1,191 @@
+
+.student-onboarding {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #ffffff;
+  padding: 2rem;
+  overflow: hidden;
+  text-align: center;
+}
+
+.onboarding-container {
+  width: 100%;
+  max-width: 700px;
+  padding: 0;
+}
+
+
+.branding-pill {
+  display: inline-block;
+  background: #7c3aed;
+  color: white;
+  padding: 6px 16px;
+  border-radius: 70px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.branding-pill .logo-icon,
+.branding-pill .logo-text {
+  display: inline;
+  vertical-align: middle;
+}
+
+.branding-pill .logo-icon {
+  font-size: 0.9rem;
+  margin-right: 0.3rem;
+}
+
+.branding-pill .logo-text {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Title - Reduced Visual Weight */
+.onboarding-container h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #373737;
+  margin-bottom: 12px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.bold-text {
+  font-weight: 600;
+}
+
+
+.supporting-description {
+  color: #6E6E6E;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin-bottom: 24px;
+  text-align: center;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+.onboarding-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #373737;
+  margin-bottom: 8px;
+  margin-left: 78px;
+}
+
+
+.form-group input {
+  width: 70%;
+  height: 44px;
+  padding: 0 16px;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #373737;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.form-group input:focus {
+  outline: none;
+  background: #ffffff;
+  border: 2px solid #7c3aed;
+}
+
+.form-group input::placeholder {
+  color: #6E6E6E;
+}
+
+
+.join-button {
+  width: 50%;
+  height: 44px;
+  background: #7c3aed;
+  color: white;
+  border: none;
+  border-radius: 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 22px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.25);
+}
+
+.join-button:hover:not(:disabled) {
+  background: #6d28d9;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+}
+
+.join-button:disabled {
+  background: #d1d5db;
+  color: #9ca3af;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+
+.error-message {
+  padding: 12px 16px;
+  background: rgba(79, 13, 206, 0.1);
+  border: 1px solid #4F0DCE;
+  border-radius: 8px;
+  color: #4F0DCE;
+  font-size: 0.8rem;
+  text-align: center;
+  margin-top: 8px;
+}
+
+
+.connection-status {
+  display: none;
+}
+
+
+@media (max-width: 768px) {
+  .student-onboarding {
+    padding: 1rem;
+  }
+  
+  .onboarding-container {
+    padding: 28px 20px;
+    max-width: 380px;
+  }
+  
+  .onboarding-container h2 {
+    font-size: 1.4rem;
+  }
+  
+  .supporting-description {
+    font-size: 0.85rem;
+    max-width: 280px;
+  }
+}

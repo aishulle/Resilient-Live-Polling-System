@@ -1,0 +1,203 @@
+.teacher-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  max-width: 100vw;
+  background-color: #f5f7fa;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+
+.view-history-button-top {
+  position: fixed;
+  top: 24px;
+  right: calc(1rem + 28px);
+  background: linear-gradient(135deg, #7c5cdb 0%, #9575e6 100%);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(124, 92, 219, 0.35);
+  z-index: 100;
+  min-height: 44px;
+  transform: translateX(28px);
+}
+
+.view-history-button-top:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(124, 92, 219, 0.45);
+  background: linear-gradient(135deg, #6b4bc9 0%, #8464d4 100%);
+}
+
+.view-history-button-top:active {
+  transform: translateY(0px);
+}
+
+.view-history-button-top:focus {
+  outline: 2px solid #7c5cdb;
+  outline-offset: 2px;
+}
+
+.view-history-button-top svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.teacher-main {
+  flex: 1;
+  overflow: auto;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.active-poll-container {
+  max-width: 700px;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 48px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  position: relative;
+  margin: 0 auto;
+}
+
+/* Timer - Top Right of Poll Card */
+.poll-timer-top-right {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 2px solid #ff5252;
+}
+
+.timer-icon {
+  width: 16px;
+  height: 16px;
+  color: #ff5252;
+  stroke-width: 2.5;
+}
+
+.timer-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ff5252;
+  font-family: 'Courier New', monospace;
+}
+
+/* Question Section */
+.teacher-question-section {
+  margin-bottom: 32px;
+  margin-top: 16px;
+}
+
+.section-label {
+  font-size: 15px;
+  font-weight: 400;
+  color: #000;
+  margin-bottom: 12px;
+  letter-spacing: 0.3px;
+}
+
+.question-box {
+  background-color: #3d4451;
+  color: #fff;
+  padding: 24px 28px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Results Section styles are now in TeacherLiveResults.css */
+
+/* Action Buttons */
+.teacher-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.action-button {
+  padding: 14px 36px;
+  border: none;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+}
+
+.action-button.primary {
+  background: linear-gradient(135deg, #7c5cdb 0%, #9575e6 100%);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(124, 92, 219, 0.35);
+}
+
+.action-button.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(124, 92, 219, 0.45);
+  background: linear-gradient(135deg, #6b4bc9 0%, #8464d4 100%);
+}
+
+.action-button.primary:active {
+  transform: translateY(0px);
+}
+
+.action-button.secondary {
+  background-color: transparent;
+  color: #7c5cdb;
+  border: 2px solid #7c5cdb;
+}
+
+.action-button.secondary:hover {
+  background-color: #f8f6fe;
+}
+
+/* No Active Poll */
+.no-active-poll {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 60px 48px;
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.no-active-poll h2 {
+  color: #333;
+  font-size: 24px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.no-active-poll p {
+  color: #666;
+  font-size: 16px;
+  font-weight: 400;
+}

@@ -1,0 +1,87 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Poll {
+  id              String   @id @default(cuid())
+  question        String
+  durationSeconds Int      @default(60)
+  status          PollStatus @default(IDLE)
+  startTime       DateTime?
+  endTime         DateTime?
+  createdAt       DateTime @default(now())
+  
+  options         PollOption[]
+  votes           Vote[]
+  participants    PollParticipant[]
+  
+  @@map("polls")
+}
+
+model PollOption {
+  id     String @id @default(cuid())
+  pollId String
+  text   String
+  index  Int
+  
+  poll   Poll   @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  votes  Vote[]
+  
+  @@unique([pollId, index])
+  @@map("poll_options")
+}
+
+model StudentSession {
+  sessionId   String   @id
+  displayName String
+  connected   Boolean  @default(true)
+  lastSeenAt  DateTime @default(now())
+  createdAt   DateTime @default(now())
+  
+  votes       Vote[]
+  participants PollParticipant[]
+  
+  @@map("student_sessions")
+}
+
+model Vote {
+  id        String   @id @default(cuid())
+  pollId    String
+  optionId  String
+  sessionId String
+  createdAt DateTime @default(now())
+  
+  poll      Poll          @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  option    PollOption    @relation(fields: [optionId], references: [id], onDelete: Cascade)
+  student   StudentSession @relation(fields: [sessionId], references: [sessionId], onDelete: Cascade)
+  
+  @@unique([pollId, sessionId])
+  @@map("votes")
+}
+
+model PollParticipant {
+  id        String   @id @default(cuid())
+  pollId    String
+  sessionId String
+  createdAt DateTime @default(now())
+  
+  poll      Poll          @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  student   StudentSession @relation(fields: [sessionId], references: [sessionId], onDelete: Cascade)
+  
+  @@unique([pollId, sessionId])
+  @@map("poll_participants")
+}
+
+enum PollStatus {
+  IDLE
+  ACTIVE
+  ENDED
+}
