@@ -4,15 +4,19 @@ WORKDIR /app
 
 # Copy package files
 COPY package*.json ./
+COPY prisma ./prisma/
 
 # Install dependencies
 RUN npm ci
 
+# Generate Prisma client
+RUN npx prisma generate
+
 # Copy source code
 COPY . .
 
-# Generate Prisma client
-RUN npx prisma generate
+# Build TypeScript
+RUN npm run build
 
 # Create non-root user
 RUN addgroup -g 1001 -S nodejs
@@ -24,4 +28,5 @@ USER nodejs
 
 EXPOSE 3001
 
-CMD ["npm", "run", "dev"]
+# Run migrations and start server
+CMD ["sh", "-c", "npx prisma db push && npm run start"]
