@@ -12,6 +12,9 @@ RUN npm ci
 # Generate Prisma client
 RUN npx prisma generate
 
+# Cache bust - forces fresh source copy
+ARG CACHEBUST=1
+
 # Copy source code
 COPY . .
 
