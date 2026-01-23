@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nAdd Vercel + Railway deployment configuration\n\n- Add Railway config \\(railway.json, nixpacks.toml\\) for backend\n- Add Vercel config \\(vercel.json\\) for frontend\n- Add API URL configuration for production deployment\n- Update frontend to use environment variables for API/socket URLs\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git push)"
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 import { prisma } from '../database';
-import { PollParticipant } from '@prisma/client';
+import { PollParticipant, Prisma } from '@prisma/client';
 
 export class PollParticipantRepository {
-  async createParticipants(pollId: string, sessionIds: string[]): Promise<PollParticipant[]> {
+  async createParticipants(pollId: string, sessionIds: string[]): Promise<Prisma.BatchPayload> {
     const participants = sessionIds.map(sessionId => ({
       pollId,
       sessionId,

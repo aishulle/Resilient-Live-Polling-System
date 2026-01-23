@@ -28,7 +28,7 @@ export class SessionController {
     }
   }
 
-  async getHealth(req: Request, res: Response): Promise<void> {
+  async getHealth(_req: Request, res: Response): Promise<void> {
     try {
       res.json({ ok: true, timestamp: new Date().toISOString() });
     } catch (error) {

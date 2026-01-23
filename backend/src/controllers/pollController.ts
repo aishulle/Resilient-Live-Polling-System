@@ -66,6 +66,11 @@ export class PollController {
       const { pollId } = req.params;
       const { sessionId, optionId } = req.body;
 
+      if (!pollId) {
+        res.status(400).json({ error: 'Poll ID is required' });
+        return;
+      }
+
       const voteResult = await this.voteService.submitVote({
         pollId,
         sessionId,
@@ -73,12 +78,12 @@ export class PollController {
       });
 
       // Emit poll updated event to all clients
-      if (this.socketHandlers) {
+      if (this.socketHandlers && pollId) {
         await this.socketHandlers.emitPollUpdated(pollId);
       }
 
       // If poll should end, end it
-      if (voteResult.shouldEndPoll) {
+      if (voteResult.shouldEndPoll && pollId) {
         await this.pollService.endPoll(pollId);
 
         // Emit poll ended event
@@ -111,6 +116,11 @@ export class PollController {
   async endPoll(req: Request, res: Response): Promise<void> {
     try {
       const { pollId } = req.params;
+
+      if (!pollId) {
+        res.status(400).json({ error: 'Poll ID is required' });
+        return;
+      }
 
       await this.pollService.endPoll(pollId);
 
