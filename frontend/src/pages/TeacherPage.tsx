@@ -5,6 +5,7 @@ import { TeacherHistory } from '../components/TeacherHistory';
 import { TeacherLiveResults } from '../components/TeacherLiveResults';
 import { useServerSyncedTimer } from '../hooks/useServerSyncedTimer';
 import { CreatePollRequest, Poll } from '../types/poll';
+import { getApiUrl } from '../config/api';
 import './TeacherPage.css';
 
 export const TeacherPage: React.FC = () => {
@@ -32,7 +33,7 @@ export const TeacherPage: React.FC = () => {
   useEffect(() => {
     const fetchHistory = async () => {
       try {
-        const response = await fetch('/api/polls/history?limit=50');
+        const response = await fetch(getApiUrl('/api/polls/history?limit=50'));
         if (response.ok) {
           const historyData = await response.json();
 

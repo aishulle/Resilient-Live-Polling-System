@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
 import { ServerToClientEvents, ClientToServerEvents } from '../types/socket';
+import { getSocketUrl } from '../config/api';
 
-const SERVER_URL = process.env.NODE_ENV === 'production' 
-  ? window.location.origin 
-  : `http://localhost:3001`;
+const SERVER_URL = getSocketUrl();
 
 export const useSocket = () => {
   const [socket, setSocket] = useState<Socket<ServerToClientEvents, ClientToServerEvents> | null>(null);

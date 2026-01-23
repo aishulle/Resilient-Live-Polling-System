@@ -4,6 +4,7 @@ import { usePollState } from '../hooks/usePollState';
 import { useSession } from '../hooks/useSession';
 import { PollContextType } from '../types/poll';
 import { CreatePollRequest } from '../types/poll';
+import { getApiUrl } from '../config/api';
 
 const PollContext = createContext<PollContextType | undefined>(undefined);
 
@@ -86,7 +87,7 @@ export const PollProvider: React.FC<{ children: React.ReactNode }> = ({ children
     
     try {
       console.log('Sending request to backend...');
-      const response = await fetch('/api/polls', {
+      const response = await fetch(getApiUrl('/api/polls'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -181,7 +182,7 @@ export const PollProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     try {
-      const response = await fetch(`/api/polls/${currentPollId}/vote`, {
+      const response = await fetch(getApiUrl(`/api/polls/${currentPollId}/vote`), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
