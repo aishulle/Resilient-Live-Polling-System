@@ -1,23 +1,18 @@
 FROM node:18-alpine
 
+# Set dummy DATABASE_URL for Prisma generate (real one provided at runtime)
+ENV DATABASE_URL="postgresql://dummy:dummy@localhost:5432/dummy"
+
 WORKDIR /app
 
-# Copy package files
-COPY package*.json ./
-COPY prisma ./prisma/
+# Copy all files first to bust cache
+COPY . .
 
 # Install dependencies
 RUN npm ci
 
-# Generate Prisma client (use dummy URL for build - actual URL provided at runtime)
-ENV DATABASE_URL="postgresql://dummy:dummy@localhost:5432/dummy"
+# Generate Prisma client
 RUN npx prisma generate
-
-# Cache bust - forces fresh source copy
-ARG CACHEBUST=1
-
-# Copy source code
-COPY . .
 
 # Build TypeScript
 RUN npm run build
@@ -25,8 +20,6 @@ RUN npm run build
 # Create non-root user
 RUN addgroup -g 1001 -S nodejs
 RUN adduser -S nodejs -u 1001
-
-# Change ownership of the app directory
 RUN chown -R nodejs:nodejs /app
 USER nodejs
 
